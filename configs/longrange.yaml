@@ -1,0 +1,35 @@
+# Default experiment: the self-contained synthetic long-range memory task.
+# Runs end-to-end on CPU in a few minutes and needs no downloads.
+seed: 0
+
+data:
+  dataset: longrange
+  length: 128
+  noise: 0.1
+  n_train: 4000
+  n_test: 1000
+  batch_size: 64
+
+model:
+  d_model: 64
+  n_layers: 2
+  d_state: 64
+  dropout: 0.1
+
+# Reference crossbar non-idealities (fractions of each weight tensor's range).
+# The benchmark multiplies the stochastic terms by each value in noise_levels.
+device:
+  weight_bits: 4
+  write_noise: 0.03
+  read_noise: 0.01
+  device_variability: 0.02
+  drift: 0.0
+
+train:
+  epochs: 12
+  lr: 0.003
+  weight_decay: 0.01
+  grad_clip: 1.0
+
+noise_levels: [0.0, 0.5, 1.0, 1.5, 2.0, 3.0]
+n_repeats: 3

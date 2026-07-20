@@ -1,0 +1,12 @@
+# Core runtime dependencies (CPU-only; no GPU required).
+# Pinned loosely so the project resolves on Python 3.9-3.12.
+torch>=2.0
+numpy>=1.23
+matplotlib>=3.5
+pyyaml>=6.0
+
+# Optional: only needed for the sequential-MNIST benchmark (`--dataset smnist`).
+# torchvision>=0.15
+
+# Dev/test:
+# pytest>=7.0

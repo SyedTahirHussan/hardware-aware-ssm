@@ -1,0 +1,36 @@
+# Sequential-MNIST experiment (the canonical S4/SSM benchmark).
+# Requires torchvision; downloads MNIST once to ./data on first run.
+#
+#   pip install torchvision
+#   hwssm benchmark -c configs/smnist.yaml
+#
+# Each 28x28 image becomes a length-784 scalar sequence. This is heavier than the
+# synthetic task; expect ~10-20 min on CPU. Use `limit_train` to shorten.
+seed: 0
+
+data:
+  dataset: smnist
+  batch_size: 64
+  # limit_train: 10000   # uncomment to subsample the training set for speed
+
+model:
+  d_model: 96
+  n_layers: 3
+  d_state: 64
+  dropout: 0.1
+
+device:
+  weight_bits: 4
+  write_noise: 0.03
+  read_noise: 0.01
+  device_variability: 0.02
+  drift: 0.0
+
+train:
+  epochs: 15
+  lr: 0.003
+  weight_decay: 0.01
+  grad_clip: 1.0
+
+noise_levels: [0.0, 0.5, 1.0, 1.5, 2.0, 3.0]
+n_repeats: 3

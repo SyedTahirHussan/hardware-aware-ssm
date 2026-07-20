@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hwssm"
+version = "0.1.0"
+description = "Hardware-aware state-space (S4D) sequence models on simulated analog in-memory (memristor crossbar) hardware"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Syed Tahir Hussan", email = "tahirsherazi786@gmail.com" }]
+keywords = [
+    "neuromorphic-computing",
+    "in-memory-computing",
+    "memristor",
+    "state-space-models",
+    "hardware-aware-training",
+    "analog-computing",
+]
+dependencies = [
+    "torch>=2.0",
+    "numpy>=1.23",
+    "matplotlib>=3.5",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0"]
+vision = ["torchvision>=0.15"]
+
+[project.scripts]
+hwssm = "hwssm.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
