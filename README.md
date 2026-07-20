@@ -1,5 +1,9 @@
 # Hardware-Aware State-Space Models on Analog In-Memory Hardware
 
+[![CI](https://github.com/SyedTahirHussan/hardware-aware-ssm/actions/workflows/ci.yml/badge.svg)](https://github.com/SyedTahirHussan/hardware-aware-ssm/actions/workflows/ci.yml)
+[![Python](https://img.shields.io/badge/python-3.9%20%7C%203.11-blue.svg)](https://www.python.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 **A reproducible study of the algorithm/hardware co-design loop for neuromorphic in-memory computing.**
 
 This project trains a structured state-space sequence model (S4D) and asks a
